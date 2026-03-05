@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Last Recurring Charge for Cancelled Membership",
+    "objective": "Verify Last Recurring Charge is correct for cancelled memberships",
+    "precondition": "Membership is marked as cancelled with a specific cancellation date",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Create test membership cancelled on specific date with price changes. 2. Verify Last Recurring Charge reflects billing amount as of cancellation date. 3. Test cancellations on different batch cycles (mid-month, week-end, etc.). 4. Validate against multiple price change scenarios. 5. Test cancelled memberships with future price changes do not apply to Last Recurring Charge. 6. Verify data persists correctly after cancellation."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Create/locate membership marked as cancelled",
+          "testData": "Membership ID: CAN-001, Cancellation date: 2026-03-10, Current price: $50, Previous price: $45",
+          "expectedResult": "Cancelled membership is visible in Summary view with cancellation status"
+        }
+      },
+      {
+        "inline": {
+          "description": "Open Summary view",
+          "testData": null,
+          "expectedResult": "Summary view displays all memberships including cancelled ones"
+        }
+      },
+      {
+        "inline": {
+          "description": "Locate Last Recurring Charge column for cancelled membership",
+          "testData": null,
+          "expectedResult": "Last Recurring Charge column shows value for cancelled membership"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify Last Recurring Charge reflects billing charge as of cancellation date",
+          "testData": "Cancellation date: 2026-03-10, Price at cancellation: $50",
+          "expectedResult": "Last Recurring Charge displays $50.00 (price as of cancellation date)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test cancellation on different batch cycle dates",
+          "testData": "Create memberships cancelled on: mid-month (15th), week-end (Saturday), month-end (28th)",
+          "expectedResult": "Last Recurring Charge calculates correctly for all cancellation dates"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test with multiple price change scenarios before cancellation",
+          "testData": "Price history: 2026-01-01 ($40), 2026-02-01 ($45), 2026-03-10 (cancelled at $50)",
+          "expectedResult": "Last Recurring Charge correctly reflects price at cancellation ($50)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify future price changes do not affect cancelled membership",
+          "testData": "Schedule new price change for 2026-04-01 after 2026-03-10 cancellation",
+          "expectedResult": "Cancelled membership Last Recurring Charge remains at 2026-03-10 price ($50), unaffected by future changes"
+        }
+      }
+    ]
+  }
+}
+

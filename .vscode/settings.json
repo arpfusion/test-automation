@@ -1,0 +1,9 @@
+{
+    "chat.mcp.serverSampling": {
+        "zephyr-test-ai/.vscode/mcp.json: com.atlassian/atlassian-mcp-server": {
+            "allowedModels": [
+                "copilot/auto"
+            ]
+        }
+    }
+}

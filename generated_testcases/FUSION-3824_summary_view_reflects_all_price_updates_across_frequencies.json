@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Summary View Reflects All Price Updates Across Frequencies",
+    "objective": "Verify Summary view correctly aggregates price information for all batch frequencies",
+    "precondition": "Membership with monthly, weekly, and biweekly batches; price changes applied",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Create complex membership with mixed batch frequencies (monthly + weekly + biweekly). 2. Apply multiple price changes across timeline. 3. Open Summary view and verify Recurring Charge calculation (should aggregate accurately). 4. Verify Last Recurring Charge calculation accounts for all frequency types. 5. Verify change log lists ALL price modifications in chronological order. 6. Test with edge cases: same price change date across multiple frequencies. 7. Validate Summary view consistency with individual frequency views. 8. Test performance/load time with complex multi-frequency scenarios."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Create membership with mixed billing frequencies",
+          "testData": "Membership: MULTI-001, Active billing: Monthly + Weekly + Biweekly simultaneously",
+          "expectedResult": "Complex membership created with multiple concurrent billing cycles"
+        }
+      },
+      {
+        "inline": {
+          "description": "Apply multiple price changes across different timelines",
+          "testData": "Price history: $50 (baseline), $55 (2026-03-01), $60 (2026-04-01), $65 (2026-04-15)",
+          "expectedResult": "Multiple price changes applied to system"
+        }
+      },
+      {
+        "inline": {
+          "description": "Open Summary view for multi-frequency membership",
+          "testData": null,
+          "expectedResult": "Summary view loads with membership data showing all frequencies"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify Recurring Charge reflects correct aggregated/current value",
+          "testData": "Current effective price: $65 (as of 2026-04-15), All active batches should reflect $65",
+          "expectedResult": "Recurring Charge displays current price ($65) accurately for the membership"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify Last Recurring Charge calculation accounts for all frequency types",
+          "testData": "If membership expires: calculate using latest applicable price across all frequencies",
+          "expectedResult": "Last Recurring Charge correctly aggregates across monthly, weekly, and biweekly batches"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify change log lists all price modifications chronologically",
+          "testData": "Expected entries: $50→$55, $55→$60, $60→$65 in chronological order",
+          "expectedResult": "Change log displays all 3 price changes in correct chronological order with timestamps"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test edge case: same price change date for multiple frequencies",
+          "testData": "Price change $65→$70 effective 2026-05-01 applies to all three frequency types",
+          "expectedResult": "All frequency views update correctly; Summary aggregates accurately without duplication"
+        }
+      },
+      {
+        "inline": {
+          "description": "Validate Summary view consistency with individual frequency views",
+          "testData": "Compare Summary values with Month view, Weekly view, and Biweekly view data",
+          "expectedResult": "Summary view data matches and aggregates correctly from all individual frequency views"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test performance with complex multi-frequency scenario",
+          "testData": "Measure page load time and responsiveness with multi-frequency membership",
+          "expectedResult": "Summary view loads efficiently (< 3 seconds); responsive to user interactions"
+        }
+      }
+    ]
+  }
+}
+

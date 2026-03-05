@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5309: Adjust Price Modal - Cancel Button Behaviour Across Multiple Validation Error Scenarios",
+    "objective": "Verify that the Cancel button closes the Adjust Price modal correctly across various invalid input scenarios including empty field and non-numeric values",
+    "precondition": "User is logged in with appropriate Agreement Billing permissions; a membership exists that can have its price adjusted",
+    "statusName": "Draft",
+    "priorityName": "High",
+    "customfield_10960": "QA Testing Protocol: 1. Open the Adjust Price modal. 2. Test Cancel with an empty field. 3. Re-open and test Cancel with a non-numeric value. 4. Re-open and test Cancel with an excessively large negative value. 5. In each case verify the modal closes and no changes are persisted."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Navigate to Agreement Billing and open the Adjust Price modal for an existing membership",
+          "testData": "An active membership eligible for price adjustment",
+          "expectedResult": "Adjust Price modal is open and visible"
+        }
+      },
+      {
+        "inline": {
+          "description": "Clear the 'Adjust price by new amount' field so it is empty and click Cancel",
+          "testData": "Adjust price by new amount: (empty)",
+          "expectedResult": "If a required-field validation error appears, the Cancel button still dismisses the modal and returns the user to the previous screen"
+        }
+      },
+      {
+        "inline": {
+          "description": "Re-open the Adjust Price modal and enter a non-numeric value in the 'Adjust price by new amount' field",
+          "testData": "Adjust price by new amount: abc",
+          "expectedResult": "Validation error is displayed indicating the value must be numeric"
+        }
+      },
+      {
+        "inline": {
+          "description": "Click the Cancel button while the non-numeric validation error is present",
+          "testData": null,
+          "expectedResult": "Modal closes immediately; user is returned to the previous screen with no price changes saved"
+        }
+      },
+      {
+        "inline": {
+          "description": "Re-open the Adjust Price modal and enter a large negative value",
+          "testData": "Adjust price by new amount: -99999",
+          "expectedResult": "Validation error is displayed"
+        }
+      },
+      {
+        "inline": {
+          "description": "Click the Cancel button while the large-negative-value validation error is present",
+          "testData": null,
+          "expectedResult": "Modal closes immediately; user is returned to the previous screen with no price changes saved"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify that the membership price is unchanged after all Cancel interactions",
+          "testData": "Review membership pricing details",
+          "expectedResult": "Original membership price remains intact; none of the invalid values were persisted"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Last Recurring Charge Not Applied to Indefinite Memberships",
+    "objective": "Verify Last Recurring Charge logic only applies to expiring/cancelled memberships",
+    "precondition": "Active membership with no expiration or cancellation date",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Create indefinite membership (no expiration or cancellation). 2. Verify Last Recurring Charge equals current Recurring Charge. 3. Test that Last Recurring Charge does not use expiration/cancellation logic. 4. Change recurring price and verify Last Recurring Charge updates accordingly. 5. Test display consistency across multiple indefinite memberships. 6. Verify no null/undefined values appear for indefinite memberships."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Create/locate active membership with no expiration or cancellation date",
+          "testData": "Membership ID: IND-001, Status: Active, Expiration: None, Cancellation: None, Current price: $50",
+          "expectedResult": "Indefinite membership is visible in Summary view without expiration/cancellation status"
+        }
+      },
+      {
+        "inline": {
+          "description": "Open Summary view",
+          "testData": null,
+          "expectedResult": "Summary view displays with indefinite membership"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify Last Recurring Charge equals current Recurring Charge for indefinite membership",
+          "testData": "Current Recurring Charge: $50.00",
+          "expectedResult": "Last Recurring Charge displays $50.00 (same as current Recurring Charge)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify special expiration/cancellation logic is NOT applied",
+          "testData": null,
+          "expectedResult": "Last Recurring Charge uses standard calculation, not expiration-based logic"
+        }
+      },
+      {
+        "inline": {
+          "description": "Update recurring price and verify Last Recurring Charge updates",
+          "testData": "Change recurring price from $50 to $60",
+          "expectedResult": "Last Recurring Charge updates to $60.00 (same as updated Recurring Charge)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test display consistency across multiple indefinite memberships",
+          "testData": "Create 3 indefinite memberships with different prices ($30, $50, $100)",
+          "expectedResult": "All indefinite memberships show correct Last Recurring Charge matching their Recurring Charge"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify no null or undefined values appear",
+          "testData": null,
+          "expectedResult": "Last Recurring Charge field contains valid numeric values for all indefinite memberships"
+        }
+      }
+    ]
+  }
+}
+

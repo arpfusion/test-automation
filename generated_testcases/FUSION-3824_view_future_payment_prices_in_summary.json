@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - View Future Payment Prices in Summary",
+    "objective": "Verify that admin can view new/updated future payment prices in the Summary view",
+    "precondition": "User is logged in as admin; membership has future price updates scheduled",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Load Summary view with test membership data containing scheduled price updates. 2. Verify UI renders correctly and pricing data loads without errors. 3. Check that future prices display with correct formatting (currency symbols, decimal places). 4. Cross-reference displayed prices with database values. 5. Test with multiple price points ($10, $100, $1000) to ensure formatting handles all ranges. 6. Verify no latency in loading/displaying price information."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Navigate to Summary view",
+          "testData": null,
+          "expectedResult": "Summary view loads successfully with membership list"
+        }
+      },
+      {
+        "inline": {
+          "description": "Locate membership with future payment price update scheduled",
+          "testData": "Test membership: ID=TEST-001, Future price=$99.99 effective 2026-03-01",
+          "expectedResult": "Membership with scheduled price update is visible in the list"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the future payment price is displayed and formatted correctly",
+          "testData": "Expected price format: $XX.XX",
+          "expectedResult": "Future payment price is clearly visible with correct currency formatting"
+        }
+      },
+      {
+        "inline": {
+          "description": "Cross-reference displayed price with database value",
+          "testData": "Query backend for membership future_price value",
+          "expectedResult": "Displayed price matches database stored value exactly"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test with multiple price points ($10, $100, $1000)",
+          "testData": "Create test memberships with varied price ranges",
+          "expectedResult": "All price ranges display correctly without formatting errors"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify page load performance",
+          "testData": "Measure load time using browser dev tools",
+          "expectedResult": "Summary view loads in < 3 seconds with pricing data"
+        }
+      }
+    ]
+  }
+}
+

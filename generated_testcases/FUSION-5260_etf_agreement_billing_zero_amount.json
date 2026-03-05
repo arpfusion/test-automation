@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5260: ETF Agreement Billing -402 Error - Zero Amount Membership",
+    "objective": "Verify ETF agreement billing processes successfully for $0 agreement billing membership without -402 error",
+    "precondition": "Test environment with ETF/EFT payment capability configured; Agreement Billing module accessible",
+    "statusName": "Draft",
+    "priorityName": "High",
+    "customfield_10960": "QA Testing Protocol: 1. Create $0 agreement billing membership with EFT payment type. 2. Verify membership appears in billing batch for current month. 3. Click Generate Invoices without creating/exporting file. 4. Verify billing batch completes successfully without -402 error. 5. Confirm membership status shows as paid. 6. Validate no Step 4 error regarding 'Failed to populate invoice totals'. 7. Verify agreement billing process handles zero-amount invoices correctly."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Create a $0 agreement billing membership with EFT payment type",
+          "testData": "Membership Type: Agreement Billing, Amount: $0.00, Payment Type: EFT (Electronic Funds Transfer), Frequency: Monthly",
+          "expectedResult": "Membership is created successfully with $0 amount and EFT payment type configured"
+        }
+      },
+      {
+        "inline": {
+          "description": "Navigate to Agreement Billing module",
+          "testData": "User has appropriate permissions to access Agreement Billing",
+          "expectedResult": "Agreement Billing interface loads successfully"
+        }
+      },
+      {
+        "inline": {
+          "description": "Select 'By Month' tab in Agreement Billing",
+          "testData": null,
+          "expectedResult": "Monthly billing view is displayed"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the $0 membership appears in the billing batch",
+          "testData": "Current month billing batch, EFT-001 membership with $0 amount",
+          "expectedResult": "Membership is listed in the billing batch for the current month being processed"
+        }
+      },
+      {
+        "inline": {
+          "description": "Set payment type to EFT",
+          "testData": "Payment Type dropdown: select EFT",
+          "expectedResult": "EFT payment type is selected for this billing batch"
+        }
+      },
+      {
+        "inline": {
+          "description": "Click 'Generate Invoices' button",
+          "testData": "Do not create or export file after generation",
+          "expectedResult": "Invoice generation process begins"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify billing batch completes without error",
+          "testData": "Monitor for Step 4 error: 'Step 4 failed with return code: -402. Failed to populate invoice totals.'",
+          "expectedResult": "Billing batch completes successfully without any -402 error or exception"
+        }
+      },
+      {
+        "inline": {
+          "description": "Confirm membership status appears as paid",
+          "testData": "Check billing batch results for EFT-001 membership",
+          "expectedResult": "Membership created in step 1 is marked as paid/processed in the billing batch"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify application does not crash or display error dialogs",
+          "testData": "Review system logs and application UI",
+          "expectedResult": "No InvalidOperationException with -402 code; no error messages displayed to user"
+        }
+      },
+      {
+        "inline": {
+          "description": "Validate invoice totals calculated correctly for $0 amount",
+          "testData": "Expected invoice total: $0.00",
+          "expectedResult": "Invoice totals are properly calculated and do not cause numeric overflow or calculation errors"
+        }
+      }
+    ]
+  }
+}

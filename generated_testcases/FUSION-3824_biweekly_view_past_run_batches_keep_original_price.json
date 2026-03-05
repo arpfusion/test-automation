@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Biweekly View Past Run Batches Keep Original Price",
+    "objective": "Verify Biweekly view preserves historical batch charges",
+    "precondition": "Biweekly batch has already been executed",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Display Biweekly view with completed payment batches. 2. Update pricing/agreements. 3. Verify executed biweekly batches show immutable original charges. 4. Test data consistency across UI refresh/reload. 5. Test with executed batches from various historical periods. 6. Verify no data loss or corruption in historical records. 7. Test audit log shows no unauthorized modifications."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Open Biweekly view with executed batches",
+          "testData": "Membership: BIWEEKLY-002 with executed biweekly batches from February",
+          "expectedResult": "Biweekly view displays historical executed batches"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify executed biweekly batches show original agreed charge",
+          "testData": "Feb 1-14 batch: $35.00, Feb 15-28 batch: $35.00",
+          "expectedResult": "All executed February biweekly batches display original $35 charge"
+        }
+      },
+      {
+        "inline": {
+          "description": "Update pricing/billing agreements",
+          "testData": "Change biweekly rate to $40 effective 2026-03-01",
+          "expectedResult": "Price updates applied to system"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify executed batches show immutable original charges",
+          "testData": null,
+          "expectedResult": "February executed batches still show original $35 charge (immutable, not affected by updates)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test data consistency across page refresh",
+          "testData": "Refresh the browser page/clear cache",
+          "expectedResult": "After refresh, executed biweekly batches still display correct original charges"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test with executed batches from various historical periods",
+          "testData": "Check batches from: Jan, Dec 2025, Nov 2025, Oct 2025",
+          "expectedResult": "All historical biweekly batches maintain their original charges across all periods"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify no data loss or corruption in historical records",
+          "testData": null,
+          "expectedResult": "All historical batch data intact; no missing or corrupted records"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify audit log shows no unauthorized modifications to historical batches",
+          "testData": "Check audit trail for executed batch record modifications",
+          "expectedResult": "Audit log shows no changes to executed batch charges; only authorized operations logged"
+        }
+      }
+    ]
+  }
+}
+

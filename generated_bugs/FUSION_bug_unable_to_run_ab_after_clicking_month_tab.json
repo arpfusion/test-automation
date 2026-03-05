@@ -1,0 +1,137 @@
+{
+  "fields": {
+    "project": {
+      "key": "FUSION"
+    },
+    "summary": "Agreement Billing - Unable to Run AB After Clicking Month Tab",
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "heading",
+          "attrs": { "level": 3 },
+          "content": [{ "type": "text", "text": "Summary" }]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "When navigating to Agreement Billing and selecting the Month tab, the user is unable to run AB. The run action does not execute and no result is produced."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": { "level": 3 },
+          "content": [{ "type": "text", "text": "Steps to Reproduce" }]
+        },
+        {
+          "type": "orderedList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [{ "type": "text", "text": "Log in to the application with a user that has Agreement Billing permissions" }]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [{ "type": "text", "text": "Navigate to the Agreement Billing module" }]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [{ "type": "text", "text": "Click on the Month tab to switch to the monthly view" }]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [{ "type": "text", "text": "Click the Run AB button to execute the agreement billing process" }]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [{ "type": "text", "text": "Observe the result — AB does not run and no confirmation or error message is displayed" }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": { "level": 3 },
+          "content": [{ "type": "text", "text": "Expected Result" }]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The Agreement Billing process should run successfully after clicking the Run AB button on the Month tab. A confirmation message or progress indicator should appear, and the billing results should be displayed."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": { "level": 3 },
+          "content": [{ "type": "text", "text": "Actual Result" }]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The Agreement Billing process does not run. No confirmation, progress indicator, or error message is displayed. The Run AB action appears to have no effect."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": { "level": 3 },
+          "content": [{ "type": "text", "text": "Environment" }]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Environment: QA | OS: Windows | Reproduction Rate: Always (10/10)"
+            }
+          ]
+        }
+      ]
+    },
+    "issuetype": {
+      "name": "Bug"
+    },
+    "priority": {
+      "name": "Low"
+    },
+    "labels": ["functional"],
+    "components": [
+      { "name": "Agreement Billing" }
+    ]
+  },
+  "linkedIssues": [],
+  "linkedTestCases": []
+}

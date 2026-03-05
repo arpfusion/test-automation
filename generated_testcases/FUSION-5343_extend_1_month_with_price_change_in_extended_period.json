@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5343: AB Summary - Price Change Applied to Extended Month of a 4-Month Recurring Membership",
+    "objective": "Verify that when a 4-month recurring membership is extended by 1 month and a price adjustment is applied specifically for that extended month, the Last Month Charge and Amount of Service are correctly recalculated for the 5-month term using the new price only for the extended period",
+    "precondition": "User is logged in with access to membership management. A 4-month recurring monthly membership with an end date and $100/month has been extended by 1 month (5-month total term). The price change will be applied to the 5th (extended) month only.",
+    "statusName": "Draft",
+    "priorityName": "Normal"
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Navigate to the 4-month recurring membership and extend it by 1 month",
+          "testData": "Membership: Monthly Charge = $100, original 4-month term extended to 5 months. Extension added before any price change.",
+          "expectedResult": "Membership end date is updated to 5-month term. AB Summary reflects 5 months at $100/month."
+        }
+      },
+      {
+        "inline": {
+          "description": "Record the AB Summary values for the extended 5-month term before price change",
+          "testData": "Expected Amount of Service for 5 months = Upfront Charge + Last Month Charge + ($100 * 4 run months) = $500.00",
+          "expectedResult": "AB Summary correctly shows 5-month total at $100/month with Amount of Service = $500.00"
+        }
+      },
+      {
+        "inline": {
+          "description": "Apply a -$5 price adjustment effective for the 5th (extended) month only",
+          "testData": "Price Adjustment: -$5.00. New Monthly Charge for month 5: $95.00. Months 1-4 remain at $100.",
+          "expectedResult": "Price adjustment is applied to the extended month. System reflects $95 for the 5th month."
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Last Month Charge is recalculated using the new price rate for the extended period",
+          "testData": "New effective daily rate (month 5) = $95 * 12 / 365 = $3.1233/day. New Last Month Charge = $3.1233 * NumOfDaysAfterLastBillingDate in month 5",
+          "expectedResult": "Last Month Charge is recalculated using the $95 daily rate applicable to the extended 5th month"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the 4 original run month charges are unaffected by the price change (remain at $100)",
+          "testData": "Months 1-4 run month charges = $100 * 4 = $400",
+          "expectedResult": "AB Summary shows months 1-4 at $100/month totalling $400; only the 5th month is at $95"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the updated Amount of Service for the full 5-month term",
+          "testData": "Expected Amount of Service = Upfront Charge (based on $95 last month) + New Last Month Charge + $400 (4 run months at $100). Example (18 days): ($95 - $56.22) + $56.22 + $400 = $495.00",
+          "expectedResult": "Amount of Service is $495.00, correctly blending the 4 months at $100 and the extended 5th month at $95"
+        }
+      },
+      {
+        "inline": {
+          "description": "Confirm the pure 5-month Amount of Service ($500.00) is no longer shown after the price change on the extended month",
+          "testData": "Without price change: Amount of Service for 5 months at $100 = $500.00",
+          "expectedResult": "AB Summary shows $495.00 and not $500.00, confirming the price change on the extended month is correctly reflected"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Recurring Charge Column Displays Updated Price",
+    "objective": "Verify that the Recurring Charge column shows the updated future price",
+    "precondition": "A membership has a scheduled price increase",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Load membership with scheduled price increase in Summary view. 2. Verify column header 'Recurring Charge' is visible and properly aligned. 3. Compare displayed recurring charge against expected updated value in test data. 4. Test column width/responsiveness on different screen sizes. 5. Verify price updates when source data changes programmatically. 6. Check sorting/filtering by Recurring Charge column if applicable."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Open Summary view",
+          "testData": null,
+          "expectedResult": "Summary view displays with table containing membership data"
+        }
+      },
+      {
+        "inline": {
+          "description": "Locate the Recurring Charge column header",
+          "testData": null,
+          "expectedResult": "'Recurring Charge' column is visible in the table header"
+        }
+      },
+      {
+        "inline": {
+          "description": "Identify membership with scheduled price increase",
+          "testData": "Current price: $49.99, Updated price: $59.99 effective 2026-03-01",
+          "expectedResult": "Membership row is located and visible in table"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Recurring Charge displays the updated price",
+          "testData": "Expected displayed value: $59.99",
+          "expectedResult": "Recurring Charge column shows the new/updated price ($59.99)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test column responsiveness on different screen sizes",
+          "testData": "Test on desktop (1920x1080), tablet (768x1024), mobile (375x667)",
+          "expectedResult": "Column displays correctly on all screen sizes without truncation"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test if Recurring Charge column is sortable",
+          "testData": "Click column header to sort",
+          "expectedResult": "Memberships sort correctly by Recurring Charge amount if sorting is enabled"
+        }
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Weekly View Past Run Batches Keep Original Price",
+    "objective": "Verify Weekly view does not alter already executed batches",
+    "precondition": "Weekly batch has been processed",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Load Weekly view showing completed weekly batches. 2. Modify pricing structure. 3. Verify executed weekly batches maintain original charge display. 4. Test with batches from multiple previous weeks. 5. Verify no calculations/rounding errors in historical data. 6. Test performance with large historical dataset (1+ year of weekly batches)."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Open Weekly view with executed batches",
+          "testData": "Membership: WEEK-002 with 8 weeks of February executed batches",
+          "expectedResult": "Weekly view displays historical executed batches"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify executed weekly batches show original charge",
+          "testData": "All Feb weekly batches have original charge: $20.00 each",
+          "expectedResult": "All February weekly batches display $20 charge"
+        }
+      },
+      {
+        "inline": {
+          "description": "Modify pricing structure in system",
+          "testData": "Change base price to $30; apply retroactive effective date",
+          "expectedResult": "Price changes applied"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify executed weekly batches still show original charge",
+          "testData": null,
+          "expectedResult": "February weekly batches continue to display original $20 charge (unaffected by price changes)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test with batches from multiple previous weeks",
+          "testData": "Check batches from Jan, Dec 2025, Nov 2025, Oct 2025",
+          "expectedResult": "All historical weekly batches maintain their original charges"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify calculation accuracy in historical data",
+          "testData": null,
+          "expectedResult": "No calculation errors or rounding inconsistencies in historical batches"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test performance with large historical dataset",
+          "testData": "Load weekly view showing 52+ weeks of historical data",
+          "expectedResult": "View loads and displays efficiently; no performance degradation"
+        }
+      },
+      {
+        "inline": {
+          "description": "Refresh page and verify data persistence",
+          "testData": null,
+          "expectedResult": "After refresh, historical weekly batches still show correct original charges"
+        }
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5343: AB Summary - Last Month Charge Recalculation After Price Update (Billing Date = Start Date)",
+    "objective": "Verify that the Last Month Charge is correctly recalculated using the new effective daily rate after a price adjustment, when billing date equals start date",
+    "precondition": "User is logged in with access to membership management. A 4-month recurring monthly membership with an end date exists with a $100/month charge and billing date equal to start date. No price adjustment has been applied yet.",
+    "statusName": "Draft",
+    "priorityName": "Normal"
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Navigate to the existing 4-month recurring monthly membership with $100/month charge",
+          "testData": "Membership with: Monthly Charge = $100, End Date set, Billing Date = Start Date",
+          "expectedResult": "Membership details page loads showing current monthly charge of $100"
+        }
+      },
+      {
+        "inline": {
+          "description": "Apply a -$5 price adjustment to the monthly charge",
+          "testData": "Price Adjustment: -$5.00, New Monthly Charge: $95.00",
+          "expectedResult": "Price adjustment is applied and the new monthly charge is updated to $95.00"
+        }
+      },
+      {
+        "inline": {
+          "description": "Navigate to the AB Summary for the membership after the price update",
+          "testData": null,
+          "expectedResult": "AB Summary page loads and displays the updated billing breakdown"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the new effective daily rate is recalculated based on the updated monthly charge",
+          "testData": "Expected new effective daily rate = $95 * 12 / 365 = $3.1233/day",
+          "expectedResult": "Effective daily rate is updated to reflect the new monthly charge of $95"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Last Month Charge is recalculated as newEffectiveDailyRate * NumOfDaysAfterLastBillingDate",
+          "testData": "Example: if 18 days remain, new Last Month Charge = $3.1233 * 18 = $56.22",
+          "expectedResult": "Last Month Charge is updated to $56.22 (using new daily rate), not the old incorrect $59.34"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Last Month Charge displayed uses only the new daily rate and not the old RecalculateLastMonthCharge logic",
+          "testData": "Old (incorrect) formula used to produce $59.34. New formula: newDailyRate * remainingDays",
+          "expectedResult": "Last Month Charge does not revert to the old $59.34 value and correctly reflects the new daily rate"
+        }
+      }
+    ]
+  }
+}

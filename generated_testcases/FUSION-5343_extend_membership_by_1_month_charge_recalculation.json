@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5343: AB Summary - Correct Charge Recalculation After Extending 4-Month Recurring Membership by 1 Month",
+    "objective": "Verify that Last Month Charge, Upfront Charge, and Amount of Service are correctly recalculated in AB Summary when a 4-month recurring monthly membership with an end date is extended by 1 additional month",
+    "precondition": "User is logged in with access to membership management. A 4-month recurring monthly membership with an end date and $100/month charge exists. Billing date equals start date. No price adjustment has been applied.",
+    "statusName": "Draft",
+    "priorityName": "Normal"
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Navigate to the existing 4-month recurring monthly membership",
+          "testData": "Membership: Monthly Charge = $100, End Date set (4-month term), Billing Date = Start Date",
+          "expectedResult": "Membership details page loads showing the 4-month term with correct end date"
+        }
+      },
+      {
+        "inline": {
+          "description": "Record the AB Summary values for the original 4-month term before extension",
+          "testData": "Expected: Upfront Charge = $100 - Last Month Charge, Last Month Charge = ($100 * 12 / 365) * NumOfDaysAfterLastBillingDate, Amount of Service = Upfront Charge + Last Month Charge + ($100 * 3 run months)",
+          "expectedResult": "Baseline AB Summary values for 4-month term are recorded correctly"
+        }
+      },
+      {
+        "inline": {
+          "description": "Extend the membership end date by 1 additional month (total term becomes 5 months)",
+          "testData": "Extension: +1 month. New total term: 5 months. Monthly Charge remains $100.",
+          "expectedResult": "Membership end date is updated to reflect the 1-month extension. AB Summary reloads."
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Last Month Charge in AB Summary after extension",
+          "testData": "Effective daily rate = $100 * 12 / 365 = $3.2877/day. Last Month Charge = daily rate * NumOfDaysAfterLastBillingDate (based on new end date)",
+          "expectedResult": "Last Month Charge is correctly recalculated based on the new end date and is not stale from the original 4-month term"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the number of AB run month charges is updated to 4 (reflecting the extended 5-month term)",
+          "testData": "Extended term: 5 months total. Run month charges = 4 months * $100 = $400",
+          "expectedResult": "AB Summary shows 4 recurring run month charges at $100 each, totalling $400"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the total Amount of Service reflects the extended 5-month term",
+          "testData": "Expected Amount of Service = Upfront Charge + Updated Last Month Charge + $400 (4 run months). Example: ($100 - $56.22) + $56.22 + $400 = $500.00",
+          "expectedResult": "Amount of Service equals $500.00, correctly accounting for the 5-month extended term at $100/month"
+        }
+      },
+      {
+        "inline": {
+          "description": "Confirm the previous (4-month) Amount of Service value no longer appears in AB Summary",
+          "testData": "Previous Amount of Service for 4 months = $400.00",
+          "expectedResult": "AB Summary does not show the old 4-month Amount of Service; all values reflect the updated 5-month term"
+        }
+      }
+    ]
+  }
+}

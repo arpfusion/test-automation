@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Last Recurring Charge Reflects Expiration Date Price",
+    "objective": "Verify Last Recurring Charge shows correct amount based on expiration date",
+    "precondition": "Membership is set to expire on a specific date with price changes",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Create test membership with expiration date and multiple price points before expiration. 2. Verify Last Recurring Charge calculation logic. 3. Test edge cases: expiration on month-end, leap year dates, DST transitions. 4. Validate calculation matches backend business logic. 5. Test with various expiration timeframes (7 days, 30 days, 1 year). 6. Verify Last Recurring Charge updates when expiration date changes."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Create/locate membership set to expire on specific date",
+          "testData": "Membership ID: EXP-001, Expiration date: 2026-04-15, Price changes: $50 (current), $60 (effective 2026-03-15)",
+          "expectedResult": "Membership loaded in Summary view with expiration date visible"
+        }
+      },
+      {
+        "inline": {
+          "description": "Navigate to Summary view",
+          "testData": null,
+          "expectedResult": "Summary view displays with membership data"
+        }
+      },
+      {
+        "inline": {
+          "description": "Locate Last Recurring Charge column for expiring membership",
+          "testData": null,
+          "expectedResult": "Last Recurring Charge column is visible"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify Last Recurring Charge value matches final billing charge based on expiration date",
+          "testData": "Expiration: 2026-04-15, Final price before expiration should be $60 (price change on 2026-03-15)",
+          "expectedResult": "Last Recurring Charge displays $60.00 (the price as of expiration date)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test edge case: month-end expiration date",
+          "testData": "Create membership expiring on 2026-02-28 (leap year consideration)",
+          "expectedResult": "Last Recurring Charge calculates correctly for month-end dates"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test various expiration timeframes (7 days, 30 days, 1 year)",
+          "testData": "Create test memberships with different expiration timeframes",
+          "expectedResult": "Last Recurring Charge calculated correctly for all timeframes"
+        }
+      },
+      {
+        "inline": {
+          "description": "Update expiration date and verify Last Recurring Charge updates",
+          "testData": "Change expiration from 2026-04-15 to 2026-05-15",
+          "expectedResult": "Last Recurring Charge updates to reflect new expiration date"
+        }
+      }
+    ]
+  }
+}
+

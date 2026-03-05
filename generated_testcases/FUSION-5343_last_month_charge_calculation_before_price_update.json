@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5343: AB Summary - Last Month Charge Calculation Before Price Update (Billing Date = Start Date)",
+    "objective": "Verify that the Last Month Charge is correctly calculated using effectiveDailyRate * NumOfDaysAfterLastBillingDate before any price adjustment is applied, when billing date equals start date",
+    "precondition": "User is logged in with access to membership management. A 4-month recurring monthly membership with an end date is available to purchase. Billing date is the same as the membership start date.",
+    "statusName": "Draft",
+    "priorityName": "Normal"
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Purchase a 4-month recurring monthly membership with an end date and a whole-number monthly charge",
+          "testData": "Membership Type: Recurring Monthly, Duration: 4 months, End Date: set, Monthly Charge: $100.00, Billing Date = Start Date",
+          "expectedResult": "Membership is created successfully with a $100/month recurring charge and an end date"
+        }
+      },
+      {
+        "inline": {
+          "description": "Navigate to the AB (Agreement Billing) Summary for the newly purchased membership",
+          "testData": null,
+          "expectedResult": "AB Summary page loads and displays the membership billing breakdown"
+        }
+      },
+      {
+        "inline": {
+          "description": "Record the effective daily rate shown before any price adjustment",
+          "testData": "Expected effective daily rate = $100 * 12 / 365 = $3.2877/day",
+          "expectedResult": "Effective daily rate is displayed and matches the formula: MonthlyCharge * 12 / 365"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Last Month Charge is calculated as effectiveDailyRate * number of days after last billing date",
+          "testData": "Example: if 18 days remain, Last Month Charge = $3.2877 * 18 = $59.18",
+          "expectedResult": "Last Month Charge displayed equals effectiveDailyRate * NumOfDaysAfterLastBillingDate (not the old incorrect value of $59.34)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Upfront Charge is calculated as MonthlyCharge - LastMonthCharge",
+          "testData": "Expected: Upfront Charge = $100 - $59.18 = $40.82",
+          "expectedResult": "Upfront Charge displayed matches MonthlyCharge - LastMonthCharge formula"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Amount of Service is correctly calculated",
+          "testData": "Expected: Amount of Service = Upfront Charge + Last Month Charge + (Monthly Charge * 3 remaining months) = $40.82 + $59.18 + $300 = $400.00",
+          "expectedResult": "Amount of Service displayed is $400.00 (not the incorrect $403.52)"
+        }
+      }
+    ]
+  }
+}

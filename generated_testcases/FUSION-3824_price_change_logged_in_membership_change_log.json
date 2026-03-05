@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Price Change Logged in Membership Change Log",
+    "objective": "Verify that price changes are recorded in the membership change log",
+    "precondition": "Admin user has permissions to update membership prices",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Admin user updates membership price via UI. 2. Verify change log entry created immediately after update. 3. Check log entry contains: old price, new price, timestamp (to second), user ID/name. 4. Verify timestamp matches server time. 5. Test multiple rapid price updates create separate log entries. 6. Verify change log entries are immutable (cannot be deleted/edited). 7. Test audit trail with various user roles."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Login as admin user",
+          "testData": "Admin account: admin@fusion.test",
+          "expectedResult": "Admin successfully logged in"
+        }
+      },
+      {
+        "inline": {
+          "description": "Locate membership to update price",
+          "testData": "Membership ID: LOG-001, Current price: $50",
+          "expectedResult": "Membership is located and accessible for editing"
+        }
+      },
+      {
+        "inline": {
+          "description": "Update membership future payment price",
+          "testData": "Change price from $50 to $60, effective 2026-03-01",
+          "expectedResult": "Price update is submitted successfully"
+        }
+      },
+      {
+        "inline": {
+          "description": "Open membership change log immediately after update",
+          "testData": null,
+          "expectedResult": "Change log is accessible and loads with recent entries"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify price change entry in log with all required details",
+          "testData": "Expected log entry: Action=Price Updated, Old Price=$50, New Price=$60, User=admin@fusion.test, Timestamp=<current time>",
+          "expectedResult": "Log contains entry showing: old price ($50), new price ($60), timestamp (with seconds accuracy), and updating user"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify timestamp matches server time",
+          "testData": "Compare log timestamp with server current time",
+          "expectedResult": "Timestamp in log matches server time (within 1 second tolerance)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test multiple rapid price updates",
+          "testData": "Update price 3 times in quick succession: $50→$55→$60→$65",
+          "expectedResult": "Each update creates separate log entry with correct details"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify change log entries cannot be modified or deleted",
+          "testData": "Attempt to edit/delete a change log entry",
+          "expectedResult": "Change log entries are read-only; cannot be modified or deleted by any user"
+        }
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Monthly View Past Run Batches Keep Original Price",
+    "objective": "Verify Monthly view does not change charge for already executed batches",
+    "precondition": "Monthly batch has already been processed/run",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Load Monthly view with executed batches. 2. Verify executed batches show original agreed charge. 3. Test changing price retroactively does not affect executed batch display. 4. Verify executed batch data is read-only/protected from updates. 5. Test with batches from various past months (1 month, 6 months, 1 year ago). 6. Verify no display glitches or calculation errors on historical batches."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Navigate to Monthly view with executed batches",
+          "testData": "Membership: MONTH-002 with January (executed), February (executed), March (pending) batches",
+          "expectedResult": "Monthly view displays batch history with executed batches"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify executed monthly batches show original agreed charge",
+          "testData": "Jan batch original charge: $50.00, Feb batch original charge: $50.00",
+          "expectedResult": "January and February batches display their original agreed charges"
+        }
+      },
+      {
+        "inline": {
+          "description": "Attempt to retroactively change price and verify executed batches are not affected",
+          "testData": "Retroactively set price to $40 effective 2026-01-01",
+          "expectedResult": "Executed batches still show original $50 charge; not affected by retroactive price change"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify executed batch charges cannot be modified",
+          "testData": "Attempt to edit January batch charge amount",
+          "expectedResult": "Executed batch charges are read-only; cannot be modified"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test with historical batches from various timeframes",
+          "testData": "Check batches from: 1 month ago, 6 months ago, 1 year ago",
+          "expectedResult": "All historical executed batches maintain their original charges"
+        }
+      },
+      {
+        "inline": {
+          "description": "Refresh page and verify historical data persists",
+          "testData": null,
+          "expectedResult": "After page refresh, executed batches continue to show original charges"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify no display glitches or calculation errors",
+          "testData": null,
+          "expectedResult": "All historical batches display correctly without formatting errors or calculation anomalies"
+        }
+      }
+    ]
+  }
+}
+

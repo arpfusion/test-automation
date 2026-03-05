@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5343: AB Summary - Last Month Charge Calculation When Billing Date Is Before Start Date",
+    "objective": "Verify that the Last Month Charge is correctly calculated using effectiveDailyRate * NumOfDaysAfterLastBillingDate both before and after a price update when the billing date falls before the membership start date",
+    "precondition": "User is logged in with access to membership management. A 4-month recurring monthly membership with an end date is available. Billing date is set to a date before the membership start date (e.g., start date = 15th, billing date = 1st of the month).",
+    "statusName": "Draft",
+    "priorityName": "Normal"
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Purchase a 4-month recurring monthly membership where the billing date is set before the start date",
+          "testData": "Monthly Charge: $100, Start Date: 15th of month, Billing Date: 1st of month, End Date: set, Duration: 4 months",
+          "expectedResult": "Membership is created successfully with billing date before the start date"
+        }
+      },
+      {
+        "inline": {
+          "description": "Navigate to the AB Summary and verify the Last Month Charge before any price update",
+          "testData": "Expected: Last Month Charge = ($100 * 12 / 365) * NumOfDaysAfterLastBillingDate",
+          "expectedResult": "Last Month Charge is correctly calculated using effectiveDailyRate * NumOfDaysAfterLastBillingDate, consistent with other billing date scenarios"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Upfront Charge before price update",
+          "testData": "Expected: Upfront Charge = MonthlyCharge - LastMonthCharge",
+          "expectedResult": "Upfront Charge equals MonthlyCharge minus LastMonthCharge"
+        }
+      },
+      {
+        "inline": {
+          "description": "Apply a -$5 price adjustment to the membership",
+          "testData": "Price Adjustment: -$5.00, New Monthly Charge: $95.00",
+          "expectedResult": "Price is updated to $95/month"
+        }
+      },
+      {
+        "inline": {
+          "description": "Navigate back to AB Summary and verify the Last Month Charge is recalculated after the price update",
+          "testData": "New effective daily rate = $95 * 12 / 365 = $3.1233/day. Last Month Charge = new daily rate * NumOfDaysAfterLastBillingDate",
+          "expectedResult": "Last Month Charge is recalculated based on new effective daily rate and the same number of days; no incorrect legacy value returned"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the CalculateLastMonthCharge method is used (not RecalculateLastMonthCharge) by confirming consistent results",
+          "testData": "RecalculateLastMonthCharge() should be removed from PriceCalculationHelper and no longer be called",
+          "expectedResult": "Last Month Charge calculation is consistent whether it is the initial calculation or a recalculation after price change"
+        }
+      }
+    ]
+  }
+}

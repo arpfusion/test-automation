@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Monthly View Unrun Past Batches Use Updated Price",
+    "objective": "Verify unexecuted past batches still get updated price",
+    "precondition": "Price change scheduled; past month/batch not yet run",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Create past-dated batch marked as not executed. 2. Apply price increase after batch creation. 3. Verify Monthly view shows updated price for unrun batch. 4. Test batch that's overdue for execution (scheduled 5 days ago, not yet run). 5. Verify price updates if changed multiple times. 6. Test executing the unrun batch uses displayed price. 7. Verify warning/notification if unrun batches are overdue."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Open Monthly view with unexecuted past batch",
+          "testData": "Membership: MONTH-003, February batch scheduled 2026-02-01, not yet executed, created with $50 price",
+          "expectedResult": "Monthly view displays unexecuted February batch"
+        }
+      },
+      {
+        "inline": {
+          "description": "Apply price increase after batch was created",
+          "testData": "Price increase: $50 → $60 effective 2026-02-10",
+          "expectedResult": "Price change applied to system"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify unexecuted past batch reflects updated price in Monthly view",
+          "testData": "Expected: February batch charge should show $60 (updated price)",
+          "expectedResult": "February batch displays updated $60 charge (not original $50)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test overdue unexecuted batch scenario",
+          "testData": "Batch scheduled 5 days ago (2026-02-12) but not yet executed",
+          "expectedResult": "Overdue unexecuted batch displays updated price and possibly shows warning"
+        }
+      },
+      {
+        "inline": {
+          "description": "Apply additional price changes and verify updates",
+          "testData": "Price changes: $50→$60→$70 across multiple updates",
+          "expectedResult": "Unexecuted batch charge updates to reflect latest price ($70)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify that executing the unrun batch uses the displayed price",
+          "testData": "Execute February batch manually",
+          "expectedResult": "Batch executes with displayed price ($70); becomes a historical executed batch"
+        }
+      },
+      {
+        "inline": {
+          "description": "Check for overdue batch notification/warning",
+          "testData": null,
+          "expectedResult": "System shows warning/notification if batches are overdue for execution"
+        }
+      }
+    ]
+  }
+}
+

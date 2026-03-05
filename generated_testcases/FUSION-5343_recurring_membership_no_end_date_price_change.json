@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5343: AB Summary - Recurring Monthly Membership With No End Date After Price Adjustment",
+    "objective": "Verify that for an indefinite recurring monthly membership (no end date), applying a price adjustment correctly updates all future recurring charges without producing a Last Month Charge, and the Amount of Service is not incorrectly calculated",
+    "precondition": "User is logged in with access to membership management. An indefinite (no end date) recurring monthly membership with $100/month charge exists. Billing date equals start date.",
+    "statusName": "Draft",
+    "priorityName": "Normal"
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Navigate to the indefinite recurring monthly membership (no end date)",
+          "testData": "Membership: Monthly Charge = $100, No End Date, Billing Date = Start Date",
+          "expectedResult": "Membership details page loads. AB Summary shows ongoing recurring charges with no Last Month Charge (no end date means no terminal partial month)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the AB Summary does not show a Last Month Charge for an indefinite membership",
+          "testData": "Indefinite membership with no end date. No terminal partial month applies.",
+          "expectedResult": "Last Month Charge is $0.00 or not displayed. Amount of Service reflects only the ongoing recurring monthly charge."
+        }
+      },
+      {
+        "inline": {
+          "description": "Apply a -$5 price adjustment to the indefinite recurring membership",
+          "testData": "Price Adjustment: -$5.00. New Monthly Charge: $95.00. Effective immediately for all future charges.",
+          "expectedResult": "Price adjustment is saved. New monthly charge is updated to $95.00."
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify all future recurring charges in AB Summary reflect the new $95/month price",
+          "testData": "All upcoming billing cycles after price change date should show $95.00/month",
+          "expectedResult": "AB Summary shows future recurring charges at $95.00/month. No charge remains at the old $100/month."
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify no erroneous Last Month Charge is introduced by the price change on an indefinite membership",
+          "testData": "Indefinite membership has no end date, so Last Month Charge should not be computed regardless of price change",
+          "expectedResult": "Last Month Charge remains $0.00 or absent after the price change. The bug where price changes on memberships with end dates introduced incorrect Last Month Charges does not occur here."
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Upfront Charge is also correctly updated (or remains absent if not applicable for indefinite memberships)",
+          "testData": "Indefinite recurring membership typically has no terminal partial month. Upfront Charge = MonthlyCharge - LastMonthCharge = $95 - $0 = $95 (if applicable)",
+          "expectedResult": "Upfront Charge is correctly shown as the full monthly charge ($95) or as not applicable, consistent with the indefinite membership configuration"
+        }
+      },
+      {
+        "inline": {
+          "description": "Compare behavior between the indefinite membership and a 4-month membership after the same $5 price reduction to confirm the bug only applies to memberships with end dates",
+          "testData": "Indefinite membership: no Last Month Charge issue expected. 4-month membership: Last Month Charge must recalculate correctly after fix.",
+          "expectedResult": "Indefinite membership shows no Last Month Charge problems. The fix for FUSION-5343 does not negatively impact indefinite recurring memberships."
+        }
+      }
+    ]
+  }
+}

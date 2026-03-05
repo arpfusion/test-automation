@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5343: AB Summary - Last Month Charge and Amount of Service After Price Change Mid-Term (Month 2 of 4)",
+    "objective": "Verify that when a price adjustment is applied after 2 months of a 4-month recurring membership have already run, the Last Month Charge is recalculated using the new daily rate and the Amount of Service correctly reflects only the 2 remaining months at the new price",
+    "precondition": "User is logged in with access to membership management. A 4-month recurring monthly membership with an end date ($100/month) was purchased and 2 billing cycles have already run. The membership is mid-term with 2 months remaining. No price adjustment has been applied yet.",
+    "statusName": "Draft",
+    "priorityName": "Normal"
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Navigate to the 4-month recurring membership where 2 months have already been billed",
+          "testData": "Membership: Monthly Charge = $100, 4-month term, 2 months already run (charged), 2 months remaining",
+          "expectedResult": "Membership details page loads. AB Summary shows 2 completed billing cycles and 2 remaining."
+        }
+      },
+      {
+        "inline": {
+          "description": "Record the AB Summary values before price change: Last Month Charge and Amount of Service for the remaining 2 months",
+          "testData": "Remaining Last Month Charge = ($100 * 12 / 365) * NumOfDaysAfterLastBillingDate. Remaining Amount of Service = Upfront (already charged, unchanged) + Last Month Charge + $100 * 1 remaining run month",
+          "expectedResult": "Baseline values for remaining 2 months are recorded"
+        }
+      },
+      {
+        "inline": {
+          "description": "Apply a -$5 price adjustment to the membership",
+          "testData": "Price Adjustment: -$5.00. New Monthly Charge: $95.00. Applied mid-term after 2 months.",
+          "expectedResult": "Price adjustment is saved. New monthly charge is $95.00 for the remaining months."
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the already-run 2 months are not affected by the price change",
+          "testData": "Months 1 and 2 were billed at $100/month and have already been processed",
+          "expectedResult": "The 2 completed billing cycles remain at $100/month and are not retroactively altered by the price change"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Last Month Charge is recalculated using the new daily rate for the remaining term",
+          "testData": "New effective daily rate = $95 * 12 / 365 = $3.1233/day. New Last Month Charge = $3.1233 * NumOfDaysAfterLastBillingDate",
+          "expectedResult": "Last Month Charge is recalculated using the new $95 daily rate, not the old $100 rate"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the remaining 1 AB run month charge is at the new price",
+          "testData": "1 remaining AB run month at new price = $95 * 1 = $95",
+          "expectedResult": "AB Summary shows 1 remaining run month charge at $95"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the updated Amount of Service for remaining charges reflects the new price",
+          "testData": "Expected remaining Amount of Service = Upfront Charge (recalculated: $95 - New Last Month Charge) + New Last Month Charge + $95. Example (18 days remaining): ($95 - $56.22) + $56.22 + $95 = $190.00",
+          "expectedResult": "Amount of Service for remaining term is $190.00, correctly using the new $95/month rate for all remaining charges"
+        }
+      }
+    ]
+  }
+}

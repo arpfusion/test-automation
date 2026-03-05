@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Monthly View Future Batches Use Updated Price",
+    "objective": "Verify Monthly view shows updated price only for future batches",
+    "precondition": "Membership with price change; some monthly batches already run",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Create membership with monthly batches; some already executed, some future. 2. Apply price increase. 3. Verify past executed batches retain original price in Monthly view. 4. Verify future batches display new price. 5. Test boundary case: batch scheduled exactly at price change time. 6. Validate calculations against backend data. 7. Test with multiple price changes. 8. Verify display updates if batch execution status changes."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Create test membership with monthly billing cycle",
+          "testData": "Membership: MONTH-001, Monthly batches: Jan-2026 (run), Feb-2026 (run), Mar-2026 (pending), Apr-2026 (pending)",
+          "expectedResult": "Monthly batch schedule is created with mix of executed and future batches"
+        }
+      },
+      {
+        "inline": {
+          "description": "Apply price increase effective mid-cycle",
+          "testData": "Current price: $50, New price: $60 effective 2026-03-01",
+          "expectedResult": "Price change is applied to system"
+        }
+      },
+      {
+        "inline": {
+          "description": "Open Monthly view for affected membership",
+          "testData": null,
+          "expectedResult": "Monthly view displays batch schedule with charges for each month"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify past run batches retain original price",
+          "testData": "Expected: Jan-2026 charge=$50, Feb-2026 charge=$50",
+          "expectedResult": "January and February batches (already run) display original $50 charge"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify future batches display updated price",
+          "testData": "Expected: Mar-2026 charge=$60, Apr-2026 charge=$60",
+          "expectedResult": "March and April batches (future) display updated $60 charge"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test boundary case: batch at exact price change time",
+          "testData": "Price change effective 2026-03-01 00:00, Monthly batch date: 2026-03-01",
+          "expectedResult": "March batch uses new price ($60) since it's on/after price change date"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test with multiple price changes",
+          "testData": "Price changes: $50→$60 (2026-03-01), $60→$70 (2026-04-01)",
+          "expectedResult": "Each batch uses correct price based on its execution date: Jan/Feb=$50, Mar=$60, Apr=$70"
+        }
+      },
+      {
+        "inline": {
+          "description": "Validate against backend calculations",
+          "testData": "Query backend for each batch's charge value",
+          "expectedResult": "Monthly view charges match backend stored values exactly"
+        }
+      }
+    ]
+  }
+}
+

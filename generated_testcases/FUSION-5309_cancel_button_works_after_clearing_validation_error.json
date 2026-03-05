@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5309: Adjust Price Modal - Cancel Button Works After Clearing Validation Error",
+    "objective": "Verify that the Cancel button on the Adjust Price modal correctly closes the modal once the validation error is resolved by entering a valid value",
+    "precondition": "User is logged in with appropriate Agreement Billing permissions; a membership exists that can have its price adjusted",
+    "statusName": "Draft",
+    "priorityName": "High",
+    "customfield_10960": "QA Testing Protocol: 1. Navigate to the Adjust Price modal. 2. Enter a negative value to trigger a validation error. 3. Confirm Cancel does not close the modal (bug condition). 4. Replace the negative value with a valid positive value to clear the error. 5. Click Cancel. 6. Verify modal closes and no changes are saved."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Navigate to Agreement Billing and open the Adjust Price modal for an existing membership",
+          "testData": "An active membership eligible for price adjustment",
+          "expectedResult": "Adjust Price modal is open and visible"
+        }
+      },
+      {
+        "inline": {
+          "description": "Enter a negative value in the 'Adjust price by new amount' field to trigger a validation error",
+          "testData": "Adjust price by new amount: -100",
+          "expectedResult": "Validation error is displayed on the field"
+        }
+      },
+      {
+        "inline": {
+          "description": "Replace the negative value with a valid positive amount to clear the validation error",
+          "testData": "Adjust price by new amount: 20",
+          "expectedResult": "Validation error is cleared; the field no longer shows an error state"
+        }
+      },
+      {
+        "inline": {
+          "description": "Click the Cancel button on the Adjust Price modal",
+          "testData": null,
+          "expectedResult": "The modal closes and the user is returned to the previous screen"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify no price adjustment was applied to the membership",
+          "testData": "Check membership pricing details",
+          "expectedResult": "Membership price is unchanged; the value entered (20) was not saved because Cancel was clicked"
+        }
+      }
+    ]
+  }
+}

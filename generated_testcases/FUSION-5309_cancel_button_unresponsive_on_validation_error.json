@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5309: Adjust Price Modal - Cancel Button Unresponsive When Validation Error Exists",
+    "objective": "Verify that the Cancel button on the Adjust Price modal closes the modal even when a validation error is present",
+    "precondition": "User is logged in with appropriate Agreement Billing permissions; a membership exists that can have its price adjusted",
+    "statusName": "Draft",
+    "priorityName": "High",
+    "customfield_10960": "QA Testing Protocol: 1. Navigate to the Adjust Price modal for an existing membership. 2. Enter a negative value in the 'Adjust price by new amount' field to trigger validation error. 3. Verify the validation error message is displayed. 4. Click Cancel button. 5. Verify the modal closes and user is returned to the previous screen without saving any changes."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Navigate to Agreement Billing and open the Adjust Price modal for an existing membership",
+          "testData": "An active membership eligible for price adjustment",
+          "expectedResult": "Adjust Price modal is open and visible"
+        }
+      },
+      {
+        "inline": {
+          "description": "Enter a negative value in the 'Adjust price by new amount' field",
+          "testData": "Adjust price by new amount: -50",
+          "expectedResult": "A validation error message is displayed on the input field indicating the value is invalid (e.g., negative values not allowed)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the validation error is present and the field is highlighted",
+          "testData": null,
+          "expectedResult": "Validation error message is clearly visible on the modal; the input field is in an error state"
+        }
+      },
+      {
+        "inline": {
+          "description": "Click the Cancel button on the Adjust Price modal",
+          "testData": null,
+          "expectedResult": "The modal closes immediately and the user is returned to the previous screen. No price changes are saved."
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the original membership price remains unchanged",
+          "testData": "Check membership details to confirm original price",
+          "expectedResult": "Membership price is unchanged; no adjustment was applied"
+        }
+      }
+    ]
+  }
+}

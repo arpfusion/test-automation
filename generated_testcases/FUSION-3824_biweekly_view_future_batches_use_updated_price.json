@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Biweekly View Future Batches Use Updated Price",
+    "objective": "Verify Biweekly view applies updated prices to future batches",
+    "precondition": "Biweekly batch schedule with price change",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Create biweekly payment schedule with mix of executed/future batches. 2. Apply price modifications. 3. Verify Biweekly view correctly applies new price to future batches only. 4. Test price changes mid-cycle (day 10 of 14-day cycle). 5. Validate calculation accuracy for partial cycles if applicable. 6. Test with multiple price changes across various biweekly cycles. 7. Verify alignment of biweekly boundaries (14-day intervals)."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Create test membership with biweekly billing cycle",
+          "testData": "Membership: BIWEEKLY-001, Biweekly batches: Feb 1-14 (executed), Feb 15-28 (executed), Mar 1-14 (pending), Mar 15-31 (pending)",
+          "expectedResult": "Biweekly batch schedule created with executed and future batches"
+        }
+      },
+      {
+        "inline": {
+          "description": "Apply price modification effective mid-cycle",
+          "testData": "Current price: $35, New price: $45 effective 2026-02-22",
+          "expectedResult": "Price change applied to system"
+        }
+      },
+      {
+        "inline": {
+          "description": "Open Biweekly view for affected membership",
+          "testData": null,
+          "expectedResult": "Biweekly view displays batch schedule with biweekly charge amounts"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify past executed batches use original price",
+          "testData": "Expected: Feb 1-14 charge=$35, Feb 15-28 charge=$35 (original price)",
+          "expectedResult": "February biweekly batches show original $35 charge"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify future batches use updated price",
+          "testData": "Expected: Mar 1-14 charge=$45, Mar 15-31 charge=$45 (or mixture if price change effective mid-cycle)",
+          "expectedResult": "March biweekly batches display updated $45 charge"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test price change on mid-cycle boundary",
+          "testData": "Price change effective Feb 22 (day 10 of 14-day Feb 15-28 cycle)",
+          "expectedResult": "Biweekly view correctly handles price change mid-cycle (applies new price if batch is pending)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test multiple price changes across biweekly cycles",
+          "testData": "Multiple changes: $35→$45 (2026-02-22), $45→$55 (2026-03-15)",
+          "expectedResult": "Each biweekly batch uses correct price based on cycle dates"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify biweekly boundaries align correctly (14-day intervals)",
+          "testData": null,
+          "expectedResult": "Batch date ranges are exact 14-day intervals; no alignment issues"
+        }
+      }
+    ]
+  }
+}
+

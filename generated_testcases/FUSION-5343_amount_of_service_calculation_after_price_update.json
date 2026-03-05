@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5343: AB Summary - Amount of Service Calculated Correctly After Price Update",
+    "objective": "Verify that the Amount of Service is correctly calculated as Upfront Charge + Updated Last Month Charge + AB run month charges after a price adjustment on a recurring monthly membership with an end date",
+    "precondition": "User is logged in with access to membership management. A 4-month recurring monthly membership with an end date and $100/month charge exists. Billing date equals start date. A -$5 price adjustment has been applied resulting in a new monthly charge of $95.",
+    "statusName": "Draft",
+    "priorityName": "Normal"
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Navigate to AB Summary of a 4-month recurring membership after a -$5 price adjustment",
+          "testData": "Membership: Original Monthly Charge = $100, Adjusted Monthly Charge = $95, End Date set, 4-month term, Billing Date = Start Date",
+          "expectedResult": "AB Summary loads and shows the updated billing breakdown post price adjustment"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the updated Last Month Charge value used in the Amount of Service calculation",
+          "testData": "New effective daily rate = $95 * 12 / 365 = $3.1233/day. Example (18 remaining days): New Last Month Charge = $3.1233 * 18 = $56.22",
+          "expectedResult": "Last Month Charge is $56.22, derived from the new effective daily rate applied to the number of remaining days"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Upfront Charge value used in the Amount of Service calculation",
+          "testData": "Upfront Charge = New Monthly Charge - New Last Month Charge = $95 - $56.22 = $38.78",
+          "expectedResult": "Upfront Charge is $38.78"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the 3 remaining recurring monthly charges are calculated at the new price",
+          "testData": "3 AB run month charges at new price = $95 * 3 = $285",
+          "expectedResult": "The 3 remaining months of recurring charges each show $95, totalling $285"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the total Amount of Service equals Upfront Charge + Updated Last Month Charge + AB run month charges",
+          "testData": "Expected: $38.78 + $56.22 + $285 = $380.00",
+          "expectedResult": "Amount of Service displayed is $380.00, not the old incorrect value of $403.52"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the same calculation is correct on an existing membership accessed via the client app",
+          "testData": "Open an existing client membership with recurring monthly charges and an end date. Apply a price adjustment and verify Amount of Service.",
+          "expectedResult": "Amount of Service on the existing client membership also reflects the corrected formula: Upfront Charge + Updated Last Month Charge + (New Monthly Charge * remaining months)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Confirm no older incorrect values ($403.52) appear anywhere in the AB Summary after the fix",
+          "testData": null,
+          "expectedResult": "All Amount of Service values across the AB Summary correctly use the new calculation formula and do not show $403.52 or any other pre-fix incorrect total"
+        }
+      }
+    ]
+  }
+}

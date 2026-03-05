@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Weekly View Future Batches Use Updated Price",
+    "objective": "Verify Weekly view applies updated prices to future batches only",
+    "precondition": "Weekly batch schedule with price change; some batches already run",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Create weekly batch schedule with executed and future batches. 2. Apply price increase at mid-week point. 3. Verify Weekly view correctly segregates past/future batches. 4. Cross-reference displayed prices with backend calculations. 5. Test with different week boundaries (Sunday/Monday start). 6. Test price changes on partial weeks. 7. Verify view updates dynamically as weeks progress."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Create test membership with weekly billing cycle",
+          "testData": "Membership: WEEK-001, Weekly batches: Week 1-4 Feb (executed), Week 1-4 Mar (pending)",
+          "expectedResult": "Weekly batch schedule created with executed and future batches"
+        }
+      },
+      {
+        "inline": {
+          "description": "Apply price increase effective mid-month",
+          "testData": "Current price: $20, New price: $25 effective 2026-02-15",
+          "expectedResult": "Price change applied to system"
+        }
+      },
+      {
+        "inline": {
+          "description": "Open Weekly view for affected membership",
+          "testData": null,
+          "expectedResult": "Weekly view displays batch schedule with weekly charge amounts"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify past executed batches retain original price",
+          "testData": "Expected: Feb weeks 1-4 charge=$20 each",
+          "expectedResult": "February weekly batches (already executed) show original $20 charge"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify future batches display updated price",
+          "testData": "Expected: Mar weeks 1-4 charge=$25 each (or $20 for weeks before 2026-03-15 if price change effective mid-month)",
+          "expectedResult": "March weekly batches display updated $25 charge (after 2026-02-15)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test with different week boundary configurations",
+          "testData": "Test with week starting on Sunday vs. Monday",
+          "expectedResult": "Weekly view displays correctly regardless of week boundary setting"
+        }
+      },
+      {
+        "inline": {
+          "description": "Cross-validate with backend calculations",
+          "testData": "Query backend for each week's charge",
+          "expectedResult": "Weekly view charges match backend values exactly"
+        }
+      },
+      {
+        "inline": {
+          "description": "Monitor view updates as weeks progress",
+          "testData": "Check view from different dates as time progresses",
+          "expectedResult": "Weekly batches transition from future→pending→executed with correct pricing"
+        }
+      }
+    ]
+  }
+}
+

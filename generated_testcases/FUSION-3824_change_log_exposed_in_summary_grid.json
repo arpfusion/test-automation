@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-3824: Update Summary View - Change Log Exposed in Summary Grid",
+    "objective": "Verify membership change log is accessible and visible in the Summary grid",
+    "precondition": "Membership has change log entries from previous price updates",
+    "statusName": "Draft",
+    "priorityName": "Normal",
+    "customfield_10960": "QA Testing Protocol: 1. Load Summary view with membership containing multiple change log entries. 2. Verify change log is visible (link, button, expandable section). 3. Test displaying 1, 5, 10+ entries (pagination if applicable). 4. Verify timestamps display in user's timezone. 5. Test change log display on different screen sizes. 6. Verify entries are sortable by date/user if applicable. 7. Test performance loading large change logs."
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Open Summary view",
+          "testData": null,
+          "expectedResult": "Summary view displays with list of memberships"
+        }
+      },
+      {
+        "inline": {
+          "description": "Locate membership with multiple change log entries",
+          "testData": "Membership ID: LOG-002 with 5 price change history entries",
+          "expectedResult": "Membership row is visible in Summary grid"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify change log is exposed/accessible in Summary grid",
+          "testData": "Look for: Change Log link/button, expandable section, or inline display",
+          "expectedResult": "Change log is visible and accessible (via link, button, or expandable section)"
+        }
+      },
+      {
+        "inline": {
+          "description": "Click/expand to view change log entries",
+          "testData": null,
+          "expectedResult": "Change log section displays with history of membership modifications"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify change log displays multiple entries correctly",
+          "testData": "Test with 1, 5, and 10+ entries",
+          "expectedResult": "All entries display correctly; pagination/scrolling works if >10 entries"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify timestamps display in user's timezone",
+          "testData": "User timezone: America/New_York, Log timestamp: 2026-02-17 15:30 EST",
+          "expectedResult": "Timestamps display in user's configured timezone"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test change log display on multiple screen sizes",
+          "testData": "Test on desktop (1920x1080), tablet (768x1024), mobile (375x667)",
+          "expectedResult": "Change log displays properly on all screen sizes without overflow or truncation"
+        }
+      },
+      {
+        "inline": {
+          "description": "Test sorting/filtering if available",
+          "testData": "Click date header to sort; filter by user if available",
+          "expectedResult": "Entries sort correctly by date/user if sorting/filtering is enabled"
+        }
+      }
+    ]
+  }
+}
+

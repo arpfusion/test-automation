@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "projectKey": "TSA",
+    "name": "FUSION-5343: AB Summary - Upfront Charge Stays Unchanged After Price Update",
+    "objective": "Verify that the Upfront Charge is recalculated as MonthlyCharge - LastMonthCharge and remains consistent after a price adjustment is applied to a recurring monthly membership with an end date",
+    "precondition": "User is logged in with access to membership management. A 4-month recurring monthly membership with an end date and $100/month charge exists. Billing date equals start date. No price adjustment has been applied yet.",
+    "statusName": "Draft",
+    "priorityName": "Normal"
+  },
+  "testSteps": {
+    "items": [
+      {
+        "inline": {
+          "description": "Navigate to AB Summary of the 4-month recurring membership before price update",
+          "testData": "Membership: Monthly Charge = $100, Billing Date = Start Date, End Date set",
+          "expectedResult": "AB Summary displays the current billing breakdown including Upfront Charge and Last Month Charge"
+        }
+      },
+      {
+        "inline": {
+          "description": "Record the initial Last Month Charge and Upfront Charge values",
+          "testData": "Initial Last Month Charge = ($100 * 12 / 365) * NumOfDaysAfterLastBillingDate. Initial Upfront Charge = $100 - Last Month Charge",
+          "expectedResult": "Initial values are recorded. Upfront Charge = MonthlyCharge - LastMonthCharge formula is applied correctly"
+        }
+      },
+      {
+        "inline": {
+          "description": "Apply a -$5 price adjustment to the monthly charge",
+          "testData": "Price Adjustment: -$5.00, New Monthly Charge: $95.00",
+          "expectedResult": "Price adjustment is saved and monthly charge updates to $95"
+        }
+      },
+      {
+        "inline": {
+          "description": "Navigate back to AB Summary after the price update",
+          "testData": null,
+          "expectedResult": "AB Summary reloads and displays the updated billing breakdown"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Upfront Charge is recalculated as NewMonthlyCharge - NewLastMonthCharge",
+          "testData": "New Last Month Charge = ($95 * 12 / 365) * NumOfDaysAfterLastBillingDate = $56.22 (example). New Upfront Charge = $95 - $56.22 = $38.78",
+          "expectedResult": "Upfront Charge is $38.78, correctly derived from the updated MonthlyCharge minus updated LastMonthCharge"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the Upfront Charge does not retain the old value from before the price change",
+          "testData": "Old Upfront Charge (before fix) was not displaying correctly at $59.34 due to the bug",
+          "expectedResult": "Upfront Charge does not show stale or incorrect pre-fix values; it is freshly derived from the new calculation formula"
+        }
+      },
+      {
+        "inline": {
+          "description": "Verify the same Upfront Charge = MonthlyCharge - LastMonthCharge formula is applied consistently across billing date scenarios (start, after start, before start)",
+          "testData": null,
+          "expectedResult": "CalculatePrice() in MembershipAgreement.cs applies UpfrontCharge = MonthlyCharge - LastMonthCharge regardless of billing date position relative to start date"
+        }
+      }
+    ]
+  }
+}
